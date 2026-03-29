@@ -17,8 +17,8 @@ public class Main {
     private static Scanner scanner;
 
     public static void main(String[] args) {
-        System.out.println("🏦 Welcome to the Banking System");
-        System.out.println("=================================");
+        System.out.println("=== Welcome to the Banking System ===");
+        System.out.println("=====================================");
 
         // Initialize services
         bankService = new BankService();
@@ -54,10 +54,10 @@ public class Main {
                     break;
                 case "8":
                     running = false;
-                    System.out.println("\n👋 Thank you for using the Banking System. Goodbye!");
+                    System.out.println("\nThank you for using the Banking System. Goodbye!");
                     break;
                 default:
-                    System.out.println("❌ Invalid option. Please try again.");
+                    System.out.println("[ERROR] Invalid option. Please try again.");
             }
 
             if (running) {
@@ -97,15 +97,15 @@ public class Main {
             User user = new User(fullName, email, phone);
             Account account = bankService.createAccount(user, initialDeposit);
 
-            System.out.println("\n✅ Account created successfully!");
+            System.out.println("\n[SUCCESS] Account created successfully!");
             System.out.println("Account Number: " + account.getAccountNumber());
             System.out.println("Initial Balance: $" + String.format("%.2f", account.getBalance()));
             System.out.println("\nPlease save your account number for future reference.");
 
         } catch (IllegalArgumentException e) {
-            System.out.println("❌ Error: " + e.getMessage());
+            System.out.println("[ERROR] " + e.getMessage());
         } catch (Exception e) {
-            System.out.println("❌ Unexpected error: " + e.getMessage());
+            System.out.println("[ERROR] Unexpected error: " + e.getMessage());
         }
     }
 
@@ -119,11 +119,11 @@ public class Main {
             bankService.deposit(accountNumber, amount);
 
             double newBalance = bankService.checkBalance(accountNumber);
-            System.out.println("\n✅ Deposit successful!");
+            System.out.println("\n[SUCCESS] Deposit successful!");
             System.out.println("New balance: $" + String.format("%.2f", newBalance));
 
         } catch (IllegalArgumentException | IllegalStateException e) {
-            System.out.println("❌ Error: " + e.getMessage());
+            System.out.println("[ERROR] " + e.getMessage());
         }
     }
 
@@ -137,11 +137,11 @@ public class Main {
             bankService.withdraw(accountNumber, amount);
 
             double newBalance = bankService.checkBalance(accountNumber);
-            System.out.println("\n✅ Withdrawal successful!");
+            System.out.println("\n[SUCCESS] Withdrawal successful!");
             System.out.println("New balance: $" + String.format("%.2f", newBalance));
 
         } catch (IllegalArgumentException | IllegalStateException e) {
-            System.out.println("❌ Error: " + e.getMessage());
+            System.out.println("[ERROR] " + e.getMessage());
         }
     }
 
@@ -154,14 +154,14 @@ public class Main {
 
             Optional<Account> account = bankService.findAccount(accountNumber);
 
-            System.out.println("\n💰 Account Information:");
+            System.out.println("\n[ACCOUNT INFORMATION]");
             System.out.println("Account Number: " + accountNumber);
             System.out.println("Account Holder: " + account.get().getUser().getFullName());
             System.out.println("Current Balance: $" + String.format("%.2f", balance));
             System.out.println("Status: " + (account.get().isActive() ? "Active" : "Closed"));
 
         } catch (IllegalArgumentException e) {
-            System.out.println("❌ Error: " + e.getMessage());
+            System.out.println("[ERROR] " + e.getMessage());
         }
     }
 
@@ -175,7 +175,7 @@ public class Main {
             if (transactions.isEmpty()) {
                 System.out.println("No transactions found for this account.");
             } else {
-                System.out.println("\n📊 Transaction History (Newest First):");
+                System.out.println("\nTransaction History (Newest First):");
                 System.out.println("----------------------------------------");
                 for (int i = 0; i < transactions.size(); i++) {
                     System.out.println((i + 1) + ". " + transactions.get(i));
@@ -183,7 +183,7 @@ public class Main {
             }
 
         } catch (IllegalArgumentException e) {
-            System.out.println("❌ Error: " + e.getMessage());
+            System.out.println("[ERROR] " + e.getMessage());
         }
     }
 
@@ -196,7 +196,7 @@ public class Main {
         if (accounts.isEmpty()) {
             System.out.println("No accounts found matching: " + searchTerm);
         } else {
-            System.out.println("\n📋 Found " + accounts.size() + " account(s):");
+            System.out.println("\nFound " + accounts.size() + " account(s):");
             System.out.println("----------------------------------------");
             for (Account account : accounts) {
                 System.out.println("Account: " + account.getAccountNumber());
@@ -217,7 +217,7 @@ public class Main {
                 .filter(Account::isActive)
                 .count();
 
-        System.out.println("🏦 Banking System Overview:");
+        System.out.println("Banking System Overview:");
         System.out.println("Total Accounts: " + totalAccounts);
         System.out.println("Active Accounts: " + activeAccounts);
         System.out.println("Total Bank Assets: $" + String.format("%.2f", totalAssets));

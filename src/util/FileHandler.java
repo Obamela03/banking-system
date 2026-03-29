@@ -22,7 +22,7 @@ public class FileHandler {
         if (!dataDir.exists()) {
             boolean created = dataDir.mkdirs();
             if (created) {
-                System.out.println("📁 Created data directory: " + DATA_DIRECTORY);
+                System.out.println("[INFO] Created data directory: " + DATA_DIRECTORY);
             }
         }
     }
@@ -36,7 +36,7 @@ public class FileHandler {
         // Save accounts using serialization (simpler for objects)
         try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(ACCOUNTS_FILE))) {
             oos.writeObject(accounts);
-            System.out.println("💾 Saved " + accounts.size() + " accounts to file");
+            System.out.println("[INFO] Saved " + accounts.size() + " accounts to file");
         } catch (IOException e) {
             System.err.println("Error saving accounts: " + e.getMessage());
             throw e;
@@ -57,7 +57,7 @@ public class FileHandler {
                     writer.newLine();
                 }
             }
-            System.out.println("📝 Saved transaction log");
+            System.out.println("[INFO] Saved transaction log");
         }
     }
 
@@ -78,7 +78,7 @@ public class FileHandler {
 
         try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(file))) {
             Map<String, Account> accounts = (Map<String, Account>) ois.readObject();
-            System.out.println("📂 Loaded " + accounts.size() + " accounts from file");
+            System.out.println("[INFO] Loaded " + accounts.size() + " accounts from file");
             return accounts;
         } catch (IOException | ClassNotFoundException e) {
             System.err.println("Error loading accounts: " + e.getMessage());
@@ -95,7 +95,7 @@ public class FileHandler {
 
         try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(backupFile))) {
             oos.writeObject(accounts);
-            System.out.println("💾 Created backup: " + backupFile);
+            System.out.println("[INFO] Created backup: " + backupFile);
         }
     }
 
